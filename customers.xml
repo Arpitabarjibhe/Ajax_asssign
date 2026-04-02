@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customers>
+    <customer>
+        <name>Kevin Wills</name>
+        <address>123 Main Street, New York, USA</address>
+        <city>New York</city>
+        <pincode>10001</pincode>
+        <phone>9876543210</phone>
+    </customer>
+    <customer>
+        <name>Courtney Duggan</name>
+        <address>456 Oak Avenue, Los Angeles, USA</address>
+        <city>Los Angeles</city>
+        <pincode>90001</pincode>
+        <phone>8765432109</phone>
+    </customer>
+    <customer>
+        <name>Soudarshan Murthy</name>
+        <address>789 Pine Road, Omaha, USA</address>
+        <city>Omaha</city>
+        <pincode>68001</pincode>
+        <phone>7654321098</phone>
+    </customer>
+    <customer>
+        <name>Priya Sharma</name>
+        <address>22 MG Road, Pune, India</address>
+        <city>Pune</city>
+        <pincode>411001</pincode>
+        <phone>9123456780</phone>
+    </customer>
+</customers>

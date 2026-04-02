@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 3 - AJAX Customer Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f0f4f8;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        select {
+            padding: 8px 12px;
+            font-size: 15px;
+            margin-left: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        #customerDetails {
+            margin-top: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #ddd;
+            color: #333;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        #loadingMsg {
+            color: #e67e22;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Online Shopping Admin Panel</h1>
+    <h2>The XMLHttpRequest Object - AJAX Demo</h2>
+
+    <label>Customer Details</label><br><br>
+
+    <label for="customerDropdown">Select Customer:</label>
+    <select id="customerDropdown" onchange="loadCustomerDetails(this.value)">
+        <option value="">-- Select --</option>
+        <option value="Kevin Wills">Kevin Wills</option>
+        <option value="Courtney Duggan">Courtney Duggan</option>
+        <option value="Soudarshan Murthy">Soudarshan Murthy</option>
+        <option value="Priya Sharma">Priya Sharma</option>
+    </select>
+
+    <div id="loadingMsg"></div>
+    <div id="customerDetails"></div>
+
+    <script>
+        function loadCustomerDetails(selectedName) {
+
+            // Clear previous details
+            document.getElementById("customerDetails").innerHTML = "";
+
+            if (selectedName === "") return;
+
+            document.getElementById("loadingMsg").innerHTML = "Loading...";
+
+            // Step 1: Create XMLHttpRequest object
+            var request = new XMLHttpRequest();
+
+            // Step 2: Open GET request for XML file
+            request.open("GET", "customers.xml", true);
+
+            // Step 3: Handle response
+            request.onreadystatechange = function () {
+
+                if (request.readyState == 4 && request.status == 200) {
+
+                    document.getElementById("loadingMsg").innerHTML = "";
+
+                    // Step 4: Parse the XML
+                    var xmlDoc = request.responseXML;
+                    var customers = xmlDoc.getElementsByTagName("customer");
+
+                    var found = false;
+
+                    // Step 5: Loop through and find matching customer
+                    for (var i = 0; i < customers.length; i++) {
+                        var name = customers[i].getElementsByTagName("name")[0].childNodes[0].nodeValue;
+
+                        if (name === selectedName) {
+                            var address = customers[i].getElementsByTagName("address")[0].childNodes[0].nodeValue;
+                            var city    = customers[i].getElementsByTagName("city")[0].childNodes[0].nodeValue;
+                            var pincode = customers[i].getElementsByTagName("pincode")[0].childNodes[0].nodeValue;
+                            var phone   = customers[i].getElementsByTagName("phone")[0].childNodes[0].nodeValue;
+
+                            // Step 6: Display in a table
+                            var html = "<table>";
+                            html += "<tr><th>Field</th><th>Details</th></tr>";
+                            html += "<tr><td><b>Name</b></td><td>" + name + "</td></tr>";
+                            html += "<tr><td><b>Address</b></td><td>" + address + "</td></tr>";
+                            html += "<tr><td><b>City</b></td><td>" + city + "</td></tr>";
+                            html += "<tr><td><b>Pincode</b></td><td>" + pincode + "</td></tr>";
+                            html += "<tr><td><b>Phone</b></td><td>" + phone + "</td></tr>";
+                            html += "</table>";
+
+                            document.getElementById("customerDetails").innerHTML = html;
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        document.getElementById("customerDetails").innerHTML = "<p>Customer not found.</p>";
+                    }
+                }
+            };
+
+            // Step 7: Send the request
+            request.send();
+        }
+    </script>
+
+</body>
+</html>
+
